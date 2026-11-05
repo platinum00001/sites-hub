@@ -6,7 +6,7 @@ groups=[
   ("Root to Rise App","Benefits checker, resource finder and member perks for people in recovery.",G+"root-to-rise-app/",None),
   ("Recovery Milestones","Celebrate sobriety anniversaries with rewards from local businesses.",G+"recovery-milestones/",None),
   ("Clubs for Love","Donated golf gear and time on the course for people in recovery.","https://clubsforlove.com",None),
-  ("Cape Island Recovery","Food transport and resource connection at 316 Gifford St, Falmouth.",G+"cape-island-recovery/","capeisland.org coming soon"),
+  ("Cape Island Recovery","Food transport and resource connection at 316 Gifford St, Falmouth.",G+"cape-island-recovery/",None),
   ("Health & Wellness Maps","A map of local wellness resources across Cape Cod.","https://healthandwellnessmaps.com",None),
  ]),
  ("Food & Cafe","cafe",[
@@ -46,19 +46,38 @@ nav=''.join(f'<a href="#g{i}">{e(t)}</a>' for i,(t,_,_) in enumerate(groups))
 body='\n'.join(out)
 body=body.replace('<section class="group','<section id="gX" class="group')
 for i in range(len(groups)): body=body.replace('id="gX"',f'id="g{i}"',1)
+HUB=G+"sites-hub/"
+jsonld=json.dumps({"@context":"https://schema.org","@type":"CollectionPage","name":"Cape Island Sites Directory","url":HUB,
+  "description":"Directory of Cape Island sites on Cape Cod, MA.",
+  "mainEntity":{"@type":"ItemList","numberOfItems":len(data),"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":x["url"]} for i,x in enumerate(data)]}},ensure_ascii=False).replace("</","<\\/")
 page=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All Sites | Platinum Limo network</title>
-<meta name="description" content="Every site in the Platinum Limo network: community, food, business, apps and domains.">
+<!-- google-site-verification: pending -->
+<title>Cape Island Sites Directory | Cape Cod Community, Food, Business &amp; Kava Sites</title>
+<meta name="description" content="Cape Island Sites Directory: one place to find every Cape Island site on Cape Cod, MA, from recovery and community resources to food, cafes, boat service, AI consulting, courses and the Cape Kava network.">
+<link rel="canonical" href="{HUB}">
+<meta name="theme-color" content="#0f2a3d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cape Island Sites Directory">
+<meta property="og:title" content="Cape Island Sites Directory">
+<meta property="og:description" content="Every Cape Island site in one place: community, food, business, apps and the Cape Kava network on Cape Cod, MA.">
+<meta property="og:url" content="{HUB}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cape Island Sites Directory">
+<meta name="twitter:description" content="Every Cape Island site in one place: community, food, business, apps and the Cape Kava network on Cape Cod, MA.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{jsonld}</script>
 <link rel="stylesheet" href="styles.css"></head>
 <body><div class="page">
-<header class="header"><p class="eyebrow">Directory</p><h1>All our sites</h1>
+<header class="header"><p class="eyebrow">Cape Island Sites Directory</p><h1>All our sites</h1>
 <p class="subline">{total} sites in one place. Pick the one you need.</p><nav class="jump">{nav}</nav></header>
 <main>
 {body}
 </main>
-<footer class="footer"><p>Platinum Limo network &middot; Cape Cod, MA &middot; Updated October 2026</p><p class="small">Kava domains are for sale: each page links to its Afternic listing.</p></footer>
+<footer class="footer"><p>Cape Island Sites Directory &middot; Cape Cod, MA &middot; Updated November 2026</p><p class="small">Kava domains are for sale: each page links to its Afternic listing.</p></footer>
 </div></body></html>'''
 open("index.html","w").write(page)
+open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>'+HUB+'</loc><lastmod>2026-11-04</lastmod></url>\n</urlset>\n')
+open("robots.txt","w").write("User-agent: *\nAllow: /\nSitemap: "+HUB+"sitemap.xml\n")
 json.dump(data,open("sites.json","w"),indent=1)
 print(total)
