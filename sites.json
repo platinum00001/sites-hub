@@ -49,6 +49,12 @@
  },
  {
   "group": "Food & Cafe",
+  "name": "Siren Harbour Cafe",
+  "url": "https://siren-harbour-cafe.vercel.app/",
+  "note": null
+ },
+ {
+  "group": "Food & Cafe",
   "name": "Rex: Restaurant Exchange",
   "url": "https://platinum00001.github.io/rex-app/",
   "note": null
