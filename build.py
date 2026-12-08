@@ -12,6 +12,7 @@ groups=[
  ("Food & Cafe","cafe",[
   ("Cape Island Cafe","Lunch in Falmouth, MA. Order online.","https://capeislandcafe.com",None),
   ("Bourne Breakfast Club","Family-run diner at 254 Shore Rd, Bourne. Menu, hours, rewards and an Ask Us helper.","https://bourne-breakfast-club.vercel.app/",None),
+  ("Siren Harbour Cafe","New York bagels, coffee and light bites on Eel Pond, Woods Hole. Pizza delivery coming soon.","https://siren-harbour-cafe.vercel.app/",None),
   ("Rex: Restaurant Exchange","Restaurant gift-card exchange for local kindness. Members only (access code).",G+"rex-app/",None),
   ("Chef Bookings","Book a private chef. Coming soon.","https://chefbookings.org",None),
   ("Koinonia Kitchen","Shared meals, shared life.",G+"koinoniakitchen.com/","koinoniakitchen.com coming soon"),
