@@ -24,6 +24,7 @@ groups=[
   ("Peptide Certification","Peptide Certification Level 1 course.",G+"peptide-cert/",None),
   ("Tanorama Falmouth","Tanning salon at 365 Main St, Falmouth, MA.",G+"tanorama-falmouth/",None),
   ("Paws NH","Pet services across New Hampshire, in one place.",G+"pawsnh.com/","pawsnh.com coming soon"),
+  ("Woods Hole Landscape Co.","Coastal landscaping and Mahonia plants for Woods Hole and Cape Cod, with free estimates.",G+"woods-hole-landscape/",None),
  ]),
  ("Apps & Projects","ink",[
   ("Syren Glow Up","Feminine energy archetypes and look matching: 16 patterns, 5 categories, a quiz and a style gallery.",G+"syren-glow-up/",None),
