@@ -25,6 +25,7 @@ groups=[
   ("Paws NH","Pet services across New Hampshire, in one place.",G+"pawsnh.com/","pawsnh.com coming soon"),
  ]),
  ("Apps & Projects","ink",[
+  ("Syren Glow Up","Feminine energy archetypes and look matching: 16 patterns, 5 categories, a quiz and a style gallery.",G+"syren-glow-up/",None),
   ("Play Request","Taste the 31 flavor combinations, from one taste to all five, with Falmouth and Woods Hole dishes to try.",G+"play-request/",None),
   ("Social Footprint","See and tidy up your social media footprint.","https://social-footprint-app.vercel.app",None),
   ("Dark Web Check","Public data-breach lookup.","https://dark-web-check.vercel.app",None),
